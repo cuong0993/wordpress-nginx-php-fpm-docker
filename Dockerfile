@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS core-plugins
+FROM alpine:3.25 AS core-plugins
 
 WORKDIR /plugins
 
@@ -16,7 +16,7 @@ RUN ls /tmp/
 RUN unzip /tmp/wp-stateless.zip -d /tmp/wp-stateless
 RUN mv /tmp/wp-stateless/* /plugins
 
-FROM alpine:3.24 AS core-themes
+FROM alpine:3.25 AS core-themes
 
 WORKDIR /themes
 
@@ -35,7 +35,7 @@ RUN unzip /tmp/blogbell.zip -d /tmp/blogbell
 RUN mv /tmp/blogbell/* /themes
 
 # https://www.alpinelinux.org/downloads/
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Build arguments for OCI annotations
 ARG BUILD_DATE
@@ -56,8 +56,8 @@ LABEL org.opencontainers.image.description="Lightweight WordPress container with
 
 # Install packages
 RUN apk --no-cache add \
-  'php85>=8.5.12' \
-  'php85-fpm>=8.5.12' \
+  'php85>=8.5.14' \
+  'php85-fpm>=8.5.14' \
   php85-mysqli \
   php85-json \
   php85-openssl \
@@ -103,8 +103,8 @@ WORKDIR /var/www/wp-content
 RUN chown -R nobody:nobody /var/www
 
 # WordPress
-ENV WORDPRESS_VERSION=7.1.3
-ENV WORDPRESS_SHA1=491a78c7676b15dffcc69130c6054b8f49228a91
+ENV WORDPRESS_VERSION=7.2
+ENV WORDPRESS_SHA1=c637150bf7f49be7027514ba96cc3ff5389caf40
 
 RUN mkdir -p /usr/src
 
