@@ -11,7 +11,7 @@ RUN unzip /tmp/akismet.zip -d /tmp/akismet
 RUN mv /tmp/akismet/* /plugins
 
 # https://wordpress.org/plugins/wp-stateless/
-RUN mkdir -p tmp && curl https://downloads.wordpress.org/plugin/wp-stateless.4.4.3.zip >> /tmp/wp-stateless.zip
+RUN mkdir -p tmp && curl https://downloads.wordpress.org/plugin/wp-stateless.4.5.3.zip >> /tmp/wp-stateless.zip
 RUN ls /tmp/
 RUN unzip /tmp/wp-stateless.zip -d /tmp/wp-stateless
 RUN mv /tmp/wp-stateless/* /plugins
