@@ -1,4 +1,4 @@
-FROM alpine:3.24 as core-plugins
+FROM alpine:3.24 AS core-plugins
 
 WORKDIR /plugins
 
@@ -16,7 +16,7 @@ RUN ls /tmp/
 RUN unzip /tmp/wp-stateless.zip -d /tmp/wp-stateless
 RUN mv /tmp/wp-stateless/* /plugins
 
-FROM alpine:3.24 as core-themes
+FROM alpine:3.24 AS core-themes
 
 WORKDIR /themes
 
@@ -129,19 +129,18 @@ RUN chmod 640 /usr/src/wordpress/wp-config.php
 # Link wp-secrets to location on wp-content
 RUN ln -s /var/www/wp-content/wp-secrets.php /usr/src/wordpress/wp-secrets.php
 
-RUN \
- rm -f /usr/src/wordpress/wp-content/plugins/hello.php && \
- rm -r /usr/src/wordpress/wp-content/plugins/akismet && \
- rm -r /usr/src/wordpress/wp-content/themes/twentytwentythree && \
- rm -r /usr/src/wordpress/wp-content/themes/twentytwentyfour && \
- rm -r /usr/src/wordpress/wp-content/themes/twentytwentyfive
+RUN rm -f /usr/src/wordpress/wp-content/plugins/hello.php \
+  && rm -r /usr/src/wordpress/wp-content/plugins/akismet \
+  && rm -r /usr/src/wordpress/wp-content/themes/twentytwentythree \
+  && rm -r /usr/src/wordpress/wp-content/themes/twentytwentyfour \
+  && rm -r /usr/src/wordpress/wp-content/themes/twentytwentyfive
 
 COPY --from=core-plugins /plugins /usr/src/wordpress/wp-content/plugins
 COPY --from=core-themes /themes /usr/src/wordpress/wp-content/themes
 
 # Entrypoint to copy wp-content
 COPY entrypoint.sh /entrypoint.sh
-ENTRYPOINT [ "/entrypoint.sh" ]
+ENTRYPOINT ["/entrypoint.sh"]
 
 EXPOSE 80
 
